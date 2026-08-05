@@ -3,206 +3,279 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Autogestión DTD</title>
+  <title>Plataforma Danza Tu Danza | Academias</title>
 
   <style>
+    :root {
+      --negro: #0b0b0b;
+      --negro-suave: #171717;
+      --dorado: #d6b45d;
+      --dorado-claro: #f1dd9a;
+      --blanco: #ffffff;
+      --gris: #b8b8b8;
+    }
+
     * {
       box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #111;
-      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--blanco);
+      background:
+        radial-gradient(circle at top, #282111 0%, var(--negro) 45%);
+      min-height: 100vh;
     }
 
-    header {
-      background: #000;
-      padding: 22px 18px;
-      border-bottom: 3px solid #b89a4a;
-    }
-
-    header h1 {
-      margin: 0;
-      color: #d4b45c;
-      font-size: 26px;
-    }
-
-    header p {
-      margin: 6px 0 0;
-      color: #ccc;
-    }
-
-    main {
-      padding: 18px;
-      max-width: 1000px;
+    .contenedor {
+      width: min(1100px, 100%);
       margin: auto;
+      padding: 24px 20px 40px;
     }
 
-    .evento {
-      background: #1d1d1d;
-      border: 1px solid #444;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 20px;
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 46px;
     }
 
-    .evento span {
-      color: #d4b45c;
+    .logo {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--dorado);
+      border-radius: 50%;
+      font-size: 24px;
+    }
+
+    .marca strong {
+      display: block;
+      color: var(--dorado);
+      font-size: 18px;
+    }
+
+    .marca span {
+      color: var(--gris);
+      font-size: 14px;
+    }
+
+    .principal {
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .etiqueta {
+      color: var(--dorado);
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    h1 {
+      margin: 12px 0 16px;
+      font-size: clamp(38px, 9vw, 72px);
+      line-height: 1;
+    }
+
+    .descripcion {
+      max-width: 650px;
+      color: #dddddd;
+      line-height: 1.6;
+      font-size: 18px;
+    }
+
+    .mar {
+      margin: 28px 0;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(214, 180, 93, 0.35);
+    }
+
+    .mar-titulo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: var(--dorado-claro);
       font-weight: bold;
     }
 
-    .resumen {
+    .mar-icono {
+      width: 42px;
+      height: 42px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .tarjeta {
-      background: #fff;
+      place-items: center;
+      background: var(--dorado);
       color: #111;
-      border-radius: 14px;
-      padding: 18px;
-      min-height: 110px;
-      border-left: 6px solid #e13228;
+      border-radius: 50%;
+      font-weight: bold;
     }
 
-    .tarjeta strong {
-      display: block;
-      font-size: 30px;
-      margin-top: 10px;
+    .mar p {
+      margin: 0;
+      color: #eeeeee;
+      line-height: 1.5;
     }
 
-    h2 {
-      margin-top: 28px;
-      color: #d4b45c;
-    }
-
-    .menu {
+    .acciones {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
+      margin-top: 24px;
     }
 
     .boton {
-      display: block;
-      background: #e13228;
-      color: #fff;
+      width: 100%;
+      padding: 17px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--dorado);
+      font-size: 16px;
+      font-weight: bold;
       text-decoration: none;
       text-align: center;
-      padding: 18px 10px;
-      border-radius: 12px;
-      font-weight: bold;
+      cursor: pointer;
     }
 
-    .boton:hover {
-      background: #b82119;
+    .principal-boton {
+      background: var(--dorado);
+      color: #111;
     }
 
-    .alertas {
-      margin-top: 28px;
-      background: #1d1d1d;
-      border-radius: 14px;
+    .secundario-boton {
+      background: transparent;
+      color: var(--blanco);
+    }
+
+    .beneficios {
+      margin-top: 54px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .beneficio {
       padding: 18px;
+      border-radius: 16px;
+      background: var(--negro-suave);
+      border: 1px solid #2f2f2f;
     }
 
-    .alerta {
-      padding: 12px 0;
-      border-bottom: 1px solid #444;
+    .beneficio strong {
+      display: block;
+      color: var(--dorado-claro);
+      margin-bottom: 7px;
     }
 
-    .alerta:last-child {
-      border-bottom: none;
+    .beneficio span {
+      color: var(--gris);
+      line-height: 1.45;
     }
 
     footer {
+      margin-top: 50px;
+      padding-top: 22px;
+      border-top: 1px solid #2a2a2a;
+      color: #888888;
+      font-size: 13px;
       text-align: center;
-      color: #888;
-      padding: 30px 10px;
     }
 
-    @media (min-width: 700px) {
-      .resumen {
-        grid-template-columns: repeat(4, 1fr);
+    @media (min-width: 760px) {
+      .contenedor {
+        padding: 38px 36px 50px;
       }
 
-      .menu {
-        grid-template-columns: repeat(4, 1fr);
+      .principal {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 50px;
+      }
+
+      .acciones {
+        max-width: 420px;
+      }
+
+      .beneficios {
+        grid-template-columns: repeat(3, 1fr);
       }
     }
   </style>
 </head>
 
 <body>
+  <div class="contenedor">
 
-  <header>
-    <h1>DTD · Sistema de Autogestión</h1>
-    <p>Panel del organizador del certamen</p>
-  </header>
-
-  <main>
-
-    <section class="evento">
-      <span>Evento activo</span>
-      <h2 style="margin:8px 0;">Regional DTD</h2>
-      <p style="margin:0;">Sede y fecha pendientes de configuración</p>
-    </section>
-
-    <section class="resumen">
-      <div class="tarjeta">
-        Academias
-        <strong>0</strong>
+    <header class="marca">
+      <div class="logo">🩰</div>
+      <div>
+        <strong>Plataforma Danza Tu Danza</strong>
+        <span>Academias</span>
       </div>
+    </header>
 
-      <div class="tarjeta">
-        Participantes
-        <strong>0</strong>
-      </div>
+    <main>
+      <section class="principal">
 
-      <div class="tarjeta">
-        Coreografías
-        <strong>0</strong>
-      </div>
+        <div>
+          <div class="etiqueta">Portal de academias</div>
 
-      <div class="tarjeta">
-        Pendientes
-        <strong>0</strong>
-      </div>
-    </section>
+          <h1>Todo listo para participar.</h1>
 
-    <h2>Gestión del certamen</h2>
+          <p class="descripcion">
+            Administrá tus participantes, profesores e inscripciones
+            a los eventos oficiales de Danza Tu Danza desde un solo lugar.
+          </p>
 
-    <section class="menu">
-      <a class="boton" href="#">Eventos</a>
-      <a class="boton" href="#">Academias</a>
-      <a class="boton" href="#">Participantes</a>
-      <a class="boton" href="#">Profesores</a>
-      <a class="boton" href="#">Inscripciones</a>
-      <a class="boton" href="#">Pagos</a>
-      <a class="boton" href="#">Música</a>
-      <a class="boton" href="#">Cronograma</a>
-      <a class="boton" href="#">Jurados</a>
-      <a class="boton" href="#">Resultados</a>
-      <a class="boton" href="#">Certificados</a>
-      <a class="boton" href="#">Configuración</a>
-    </section>
+          <div class="acciones">
+            <a class="boton principal-boton" href="#">
+              Ingresar
+            </a>
 
-    <section class="alertas">
-      <h2 style="margin-top:0;">Centro de operaciones</h2>
+            <a class="boton secundario-boton" href="#">
+              Registrar academia
+            </a>
+          </div>
+        </div>
 
-      <div class="alerta">🟡 No hay inscripciones pendientes.</div>
-      <div class="alerta">🎵 No hay músicas faltantes.</div>
-      <div class="alerta">💳 No hay pagos pendientes.</div>
-      <div class="alerta">✅ El sistema está funcionando.</div>
-    </section>
+        <aside class="mar">
+          <div class="mar-titulo">
+            <div class="mar-icono">MAR</div>
+            <span>Mi Asistente de Registro</span>
+          </div>
 
-  </main>
+          <p>
+            Hola. Voy a acompañarte paso a paso para que tus
+            inscripciones sean simples, rápidas y sin errores.
+          </p>
+        </aside>
 
-  <footer>
-    Danza Tu Danza · Sistema de Autogestión DTD
-  </footer>
+      </section>
 
+      <section class="beneficios">
+        <div class="beneficio">
+          <strong>Una sola cuenta</strong>
+          <span>Usá la misma academia para todos los eventos de DTD.</span>
+        </div>
+
+        <div class="beneficio">
+          <strong>Datos reutilizables</strong>
+          <span>Tus participantes y profesores quedan guardados.</span>
+        </div>
+
+        <div class="beneficio">
+          <strong>Inscripciones guiadas</strong>
+          <span>MAR te mostrará qué falta y cuál es el próximo paso.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © Plataforma Danza Tu Danza · Academias
+    </footer>
+
+  </div>
 </body>
 </html>
